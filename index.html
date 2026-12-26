@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0d1216">
 <style>
-:root{--bg:#0d1216;--panel:#161e24;--line:#2b3840;--ink:#f1ece1;--dim:#9aa7ad;--acc:#ffb454;--err:#ff8a7a}
+:root{--bg:#0d1216;--panel:#161e24;--line:#2b3840;--ink:#f1ece1;--dim:#9aa7ad;--acc:#4da3ff;--err:#ff8a7a}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,"Avenir Next",system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;
@@ -20,7 +20,7 @@ h1{font-size:18px;font-weight:600;margin:0}
 button,input,select{font:inherit;color:inherit}
 button{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 16px;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.primary{background:var(--acc);border-color:var(--acc);color:#1c1206;font-weight:600}
+.primary{background:var(--acc);border-color:var(--acc);color:#06182b;font-weight:600}
 main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:1100px;margin:auto}
 .stage{display:flex;flex-direction:column;align-items:center;padding:4px 20px 12px}
 #orb{background:none;border:0;padding:0;border-radius:50%;width:min(34vh,280px);height:min(34vh,280px)}
@@ -115,19 +115,19 @@ function draw(t){
   for (let i = 0; i < 72; i++){                       // corona di tacche
     const a = i / 72 * Math.PI * 2 + time * speed * .3;
     const len = 10 + shown * 70 * (.45 + .55 * Math.abs(Math.sin(i * 1.7 + time * 4)));
-    g.strokeStyle = `rgba(255,180,84,${.35 + shown * .6})`; g.lineWidth = 4;
+    g.strokeStyle = `rgba(77,163,255,${.35 + shown * .6})`; g.lineWidth = 4;
     g.beginPath(); g.moveTo(c + Math.cos(a) * 178, c + Math.sin(a) * 178);
     g.lineTo(c + Math.cos(a) * (178 + len), c + Math.sin(a) * (178 + len)); g.stroke();
   }
   [[150, 1.5, 1], [128, 1, -1.6]].forEach(([r, arc, dir]) => {
     for (let k = 0; k < 3; k++){
       const s = time * speed * dir + k * Math.PI * 2 / 3;
-      g.strokeStyle = "rgba(241,236,225,.55)"; g.lineWidth = 3;
+      g.strokeStyle = "rgba(214,232,255,.55)"; g.lineWidth = 3;
       g.beginPath(); g.arc(c, c, r, s, s + arc); g.stroke();
     }
   });
   const R = 78 + shown * 34, gr = g.createRadialGradient(c, c, 4, c, c, R);
-  gr.addColorStop(0, "#fff3dc"); gr.addColorStop(.45, "#ffb454"); gr.addColorStop(1, "rgba(255,180,84,0)");
+  gr.addColorStop(0, "#e3f1ff"); gr.addColorStop(.45, "#4da3ff"); gr.addColorStop(1, "rgba(77,163,255,0)");
   g.fillStyle = gr; g.beginPath(); g.arc(c, c, R, 0, 7); g.fill();
   requestAnimationFrame(draw);
 }
